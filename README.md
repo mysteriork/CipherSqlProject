@@ -246,37 +246,6 @@ https://github.com/user-attachments/assets/2cece8a5-d662-4fa4-9015-2ce72f3ed507
 
 ---
 
-## 📝 Adding New Assignments
-
-Use the seed script or POST directly:
-
-```bash
-curl -X POST http://localhost:5000/api/assignments \
-  -H "Content-Type: application/json" \
-  -d '{
-    "title": "Find Top 3 Products",
-    "difficulty": "Medium",
-    "description": "Use LIMIT to get top products by price.",
-    "question": "Write a query to get the top 3 most expensive products.",
-    "sampleTables": [{
-      "tableName": "products",
-      "columns": [
-        {"columnName": "id", "dataType": "INTEGER"},
-        {"columnName": "name", "dataType": "TEXT"},
-        {"columnName": "price", "dataType": "REAL"}
-      ],
-      "rows": [
-        {"id": 1, "name": "Widget A", "price": 29.99},
-        {"id": 2, "name": "Widget B", "price": 99.99},
-        {"id": 3, "name": "Widget C", "price": 49.99},
-        {"id": 4, "name": "Widget D", "price": 149.99}
-      ]
-    }],
-    "expectedOutput": {"type": "table", "value": [...]}
-  }'
-```
-
----
 
 ##  @Mysteriork --- RACHIT KUMAR
 
