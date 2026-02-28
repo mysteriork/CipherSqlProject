@@ -106,29 +106,6 @@ App runs on `http://localhost:3000`
 
 ---
 
-## 🔐 Environment Variables
-
-### Backend `.env`
-
-| Variable | Description | Example |
-|---|---|---|
-| `PORT` | Server port | `5000` |
-| `MONGODB_URI` | MongoDB connection string | `mongodb+srv://...` |
-| `PG_HOST` | PostgreSQL host | `localhost` |
-| `PG_PORT` | PostgreSQL port | `5432` |
-| `PG_DATABASE` | Database name | `ciphersqlstudio_sandbox` |
-| `PG_USER` | PostgreSQL user | `postgres` |
-| `PG_PASSWORD` | PostgreSQL password | `yourpassword` |
-| `LLM_PROVIDER` | `openai` or `gemini` | `openai` |
-| `OPENAI_API_KEY` | OpenAI key (if using OpenAI) | `sk-...` |
-| `GEMINI_API_KEY` | Gemini key (if using Gemini) | `AIza...` |
-| `FRONTEND_URL` | Frontend URL for CORS | `http://localhost:3000` |
-
-### Frontend `.env`
-
-| Variable | Description | Example |
-|---|---|---|
-| `REACT_APP_API_URL` | Backend API URL | `http://localhost:5000/api` |
 
 ---
 
@@ -217,46 +194,20 @@ hint state updated → HintPanel renders hint box
 
 ---
 
-## 🏗️ Architecture Decisions
+## UI OVERVIEW : 
+<img width="1918" height="940" alt="Screenshot 2026-02-28 225038" src="https://github.com/user-attachments/assets/e91a3d5e-a958-4b25-9937-002d3b423848" />
 
-### Why MongoDB for Assignments?
-Assignments have flexible, schema-less structure (varying table counts, mixed expected output types). MongoDB's document model handles this elegantly without migrations.
-
-### Why PostgreSQL Schemas for Sandboxing?
-Each assignment gets its own schema (`workspace_asgn_<id>`), providing full SQL isolation. Users write queries against only their assignment's tables. The workspace cache means schemas are created once and reused, keeping execution fast.
-
-### Why Monaco Editor?
-- Same editor as VS Code
-- Built-in SQL syntax highlighting
-- Keyboard shortcuts (Ctrl+Enter)
-- Easy to extend with custom autocomplete
-
-### LLM Prompt Engineering
-The system prompt strictly instructs the LLM to:
-- Never write complete SQL queries
-- Give 2-4 sentence conceptual guidance
-- Point to the relevant SQL clause/concept
-- Be encouraging without being revealing
-
-### Security
-- Only SELECT queries allowed (regex validation)
-- search_path restricted to workspace schema
-- 5-second query timeout
-- BLOCKED_PATTERNS list for dangerous SQL
-- Rate limiting on hint endpoint (5/min)
-- JSON body size limit (10kb)
 
 ---
 
-## 🎨 CSS Architecture
+## DEMO VIDEO :
 
-- **Convention**: BEM (Block__Element--Modifier)
-- **Approach**: Mobile-first (`320px → 641px → 1024px → 1281px`)
-- **Variables**: All colors, spacing, fonts as CSS custom properties in `:root`
-- **No preprocessors**: Pure vanilla CSS in `src/styles/main.css`
-- **Mobile UX**: Tab-based navigation on `< 1024px`, 3-column layout on `≥ 1024px`
+
+https://github.com/user-attachments/assets/2cece8a5-d662-4fa4-9015-2ce72f3ed507
+
 
 ---
+
 
 ## 📦 Tech Stack
 
@@ -324,3 +275,11 @@ curl -X POST http://localhost:5000/api/assignments \
     "expectedOutput": {"type": "table", "value": [...]}
   }'
 ```
+
+---
+
+##  @Mysteriork --- RACHIT KUMAR
+
+### License
+
+This project is open-source and available under the MIT License.
